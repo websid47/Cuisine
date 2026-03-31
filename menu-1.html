@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Menu — Cuisine Paris</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Barlow:wght@300;400;500&family=Barlow+Condensed:wght@300;400;500;600&display=swap');
+:root{--cream:#f8f5f0;--cream-dark:#ede8e1;--cream-mid:#f2ede6;--navy:#0d1b2a;--navy-mid:#1a2e45;--navy-light:#243d57;--gold:#8c6d3f;--gold-light:#b89a6a;--text:#2a2a2a;--text-mid:#5a5a5a;--text-light:#8a8a8a;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--text);font-family:'Barlow',sans-serif;font-weight:300;cursor:none;overflow-x:hidden;}
+#cursor{position:fixed;width:8px;height:8px;background:var(--navy);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+#cursor-ring{position:fixed;width:32px;height:32px;border:1px solid rgba(13,27,42,0.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.14s ease;}
+.cursor-hover #cursor-ring{width:52px;height:52px;border-color:var(--gold);background:rgba(140,109,63,0.06);}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:28px 64px;display:flex;align-items:center;justify-content:space-between;transition:all 0.4s;background:rgba(248,245,240,0.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(13,27,42,0.08);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;letter-spacing:0.3em;text-transform:uppercase;color:var(--navy);text-decoration:none;}
+.nav-links{display:flex;gap:40px;list-style:none;}
+.nav-links a{font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-mid);text-decoration:none;cursor:none;transition:color 0.3s;position:relative;padding-bottom:2px;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:width 0.3s;}
+.nav-links a:hover,.nav-links a.active{color:var(--navy);} .nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-reserve{font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;background:var(--navy);color:var(--cream);border:none;padding:12px 28px;cursor:none;text-decoration:none;transition:background 0.3s;display:inline-block;}
+.nav-reserve:hover{background:var(--gold);}
+.btn-primary{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;background:var(--navy);color:var(--cream);padding:16px 40px;text-decoration:none;cursor:none;border:none;transition:background 0.3s;}
+.btn-primary:hover{background:var(--gold);}
+.btn-outline{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;background:transparent;color:var(--navy);padding:15px 40px;text-decoration:none;cursor:none;border:1px solid var(--navy);transition:all 0.3s;}
+.btn-outline:hover{background:var(--navy);color:var(--cream);}
+.section-label{font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;letter-spacing:0.45em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:block;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4.5vw,3.8rem);font-weight:300;line-height:1.1;color:var(--navy);}
+.section-title em{font-style:italic;color:var(--gold);}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 0.85s ease,transform 0.85s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.rd1{transition-delay:0.1s;}.rd2{transition-delay:0.22s;}.rd3{transition-delay:0.38s;}
+footer{background:var(--navy);padding:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:40px;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;letter-spacing:0.3em;text-transform:uppercase;color:var(--cream);}
+.footer-center{text-align:center;}.footer-copy{font-size:0.72rem;color:rgba(248,245,240,0.4);}
+.footer-links{display:flex;gap:28px;justify-content:flex-end;}
+.footer-links a{font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(248,245,240,0.45);text-decoration:none;cursor:none;transition:color 0.3s;}
+.footer-links a:hover{color:var(--gold-light);}
+/* BANNER */
+.page-banner{padding:120px 64px 56px;min-height:300px;background:var(--navy-mid);display:flex;align-items:flex-end;position:relative;overflow:hidden;}
+.page-banner::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(248,245,240,0.015) 0,rgba(248,245,240,0.015) 1px,transparent 1px,transparent 48px);}
+.pb-inner{position:relative;z-index:1;}
+.page-banner h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,7vw,6rem);font-weight:300;letter-spacing:0.08em;color:var(--cream);line-height:1;}
+.page-banner h1 em{font-style:italic;color:rgba(184,154,106,0.8);}
+/* MENU BODY */
+.menu-body{padding:80px 64px;background:var(--cream);}
+.menu-inner{max-width:1200px;margin:0 auto;}
+.cat-nav{display:flex;border-bottom:1px solid rgba(13,27,42,0.1);margin-bottom:72px;overflow-x:auto;}
+.cat-btn{font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;background:none;border:none;color:var(--text-light);padding:16px 36px;cursor:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.3s;white-space:nowrap;}
+.cat-btn.active{color:var(--navy);border-bottom-color:var(--gold);}
+.cat-btn:hover:not(.active){color:var(--navy);}
+.panel{display:none;}
+.panel.active{display:block;}
+.panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.cat-intro{grid-column:1/-1;display:flex;align-items:center;gap:40px;margin-bottom:56px;padding-bottom:48px;border-bottom:1px solid rgba(13,27,42,0.08);}
+.cat-intro img{width:220px;height:160px;object-fit:cover;flex-shrink:0;display:block;}
+.cat-intro p{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;color:var(--text-mid);line-height:1.75;}
+.mi{padding:32px 0;border-bottom:1px solid rgba(13,27,42,0.07);display:flex;justify-content:space-between;align-items:flex-start;gap:20px;transition:padding-left 0.3s;cursor:none;}
+.mi:nth-child(odd){padding-right:56px;}
+.mi:nth-child(even){padding-left:56px;border-left:1px solid rgba(13,27,42,0.07);}
+.mi:hover{padding-left:12px;}
+.mi:nth-child(even):hover{padding-left:68px;}
+.mi-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:500;color:var(--navy);display:block;margin-bottom:6px;}
+.mi-desc{font-size:0.82rem;color:var(--text-light);line-height:1.6;max-width:300px;}
+.mi-price{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold);white-space:nowrap;padding-top:2px;}
+.wine-note{grid-column:1/-1;margin-top:56px;padding:36px 40px;background:var(--navy);color:var(--cream);display:flex;align-items:center;gap:32px;}
+.wine-icon{font-family:'Cormorant Garamond',serif;font-size:2.5rem;color:var(--gold-light);flex-shrink:0;}
+.wine-note p{font-size:0.9rem;line-height:1.7;color:rgba(248,245,240,0.7);}
+.wine-note p strong{color:var(--cream);font-weight:400;font-family:'Cormorant Garamond',serif;font-size:1.1rem;display:block;margin-bottom:4px;}
+/* TASTING BANNER */
+.tasting{margin-top:80px;background:var(--cream-dark);border:1px solid rgba(13,27,42,0.08);display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;padding:56px 64px;position:relative;overflow:hidden;}
+.tasting::before{content:'7';position:absolute;right:220px;top:50%;transform:translateY(-50%);font-family:'Cormorant Garamond',serif;font-size:14rem;font-weight:300;color:rgba(13,27,42,0.04);pointer-events:none;}
+.tasting h3{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--navy);margin-bottom:8px;}
+.tasting p{font-size:0.9rem;color:var(--text-mid);line-height:1.7;max-width:460px;}
+.tasting-price{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--gold);display:block;margin-top:4px;}
+@media(max-width:900px){
+  nav{padding:18px 24px;} .nav-links{display:none;}
+  .page-banner{padding:100px 24px 40px;}
+  .menu-body{padding:60px 24px;}
+  .panel-grid{grid-template-columns:1fr;}
+  .mi:nth-child(even){border-left:none;padding-left:0;} .mi:hover,.mi:nth-child(even):hover{padding-left:0;}
+  .cat-intro{flex-direction:column;} .cat-intro img{width:100%;height:200px;}
+  .tasting{grid-template-columns:1fr;padding:40px 28px;}
+  footer{grid-template-columns:1fr;text-align:center;padding:40px 24px;gap:20px;} .footer-links{justify-content:center;}
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-ring"></div>
+<nav>
+  <a href="index.html" class="nav-logo">Cuisine</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html" class="active">Menu</a></li>
+    <li><a href="about.html">About & Gallery</a></li>
+    <li><a href="reservations.html">Reserve</a></li>
+  </ul>
+  <a href="reservations.html" class="nav-reserve">Reserve a Table</a>
+</nav>
+
+<div class="page-banner">
+  <div class="pb-inner">
+    <span class="section-label" style="color:rgba(184,154,106,0.7)">À La Carte</span>
+    <h1>The <em>Menu</em></h1>
+  </div>
+</div>
+
+<div class="menu-body">
+  <div class="menu-inner">
+    <div class="cat-nav reveal">
+      <button class="cat-btn active" onclick="showPanel('starters',this)">Entrées</button>
+      <button class="cat-btn" onclick="showPanel('mains',this)">Plats Principaux</button>
+      <button class="cat-btn" onclick="showPanel('desserts',this)">Desserts</button>
+      <button class="cat-btn" onclick="showPanel('wines',this)">Vins & Champagne</button>
+    </div>
+
+    <!-- STARTERS -->
+    <div class="panel active" id="panel-starters">
+      <div class="panel-grid">
+        <div class="cat-intro">
+          <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=85" alt="Starters"/>
+          <p>"Our entrées are designed to awaken the senses — delicate compositions that set the tone for an evening of refined pleasure."</p>
+        </div>
+        <div class="mi reveal"><div><span class="mi-name">Foie Gras Torchon</span><span class="mi-desc">Brioche, Sauternes gelée, fig compote, fleur de sel</span></div><span class="mi-price">€ 38</span></div>
+        <div class="mi reveal rd1"><div><span class="mi-name">Caviar Osciètre</span><span class="mi-desc">Blinis, crème fraîche, lemon zest, chive</span></div><span class="mi-price">€ 68</span></div>
+        <div class="mi reveal rd1"><div><span class="mi-name">Soupe à l'Oignon</span><span class="mi-desc">Gruyère croûton, caramelised onion broth, thyme</span></div><span class="mi-price">€ 24</span></div>
+        <div class="mi reveal rd2"><div><span class="mi-name">Tartare de Saint-Jacques</span><span class="mi-desc">Scallop, citrus, shiso, yuzu emulsion, tobiko</span></div><span class="mi-price">€ 34</span></div>
+        <div class="mi reveal rd2"><div><span class="mi-name">Velouté de Truffe Noire</span><span class="mi-desc">Black truffle, aged parmesan foam, chives, walnut oil</span></div><span class="mi-price">€ 44</span></div>
+        <div class="mi reveal rd3"><div><span class="mi-name">Huîtres Fines de Claire</span><span class="mi-desc">Half dozen, shallot mignonette, dark rye, lemon</span></div><span class="mi-price">€ 32</span></div>
+        <div class="mi reveal rd3"><div><span class="mi-name">Terrine de Campagne</span><span class="mi-desc">Duck, pistachio, cornichon, toasted sourdough</span></div><span class="mi-price">€ 26</span></div>
+        <div class="mi reveal"><div><span class="mi-name">Salade de Langoustines</span><span class="mi-desc">Norwegian langoustines, avocado, mango, tarragon</span></div><span class="mi-price">€ 42</span></div>
+        <div class="wine-note"><div class="wine-icon">♦</div><p><strong>Sommelier's Suggestion</strong>A glass of Pouilly-Fumé or fine Chablis Premier Cru pairs beautifully with our seafood entrées, while our terrine calls for a structured Burgundy.</p></div>
+      </div>
+    </div>
+
+    <!-- MAINS -->
+    <div class="panel" id="panel-mains">
+      <div class="panel-grid">
+        <div class="cat-intro">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=85" alt="Main dishes"/>
+          <p>"Our plats principaux honour the great traditions of French cuisine — elevated through restraint, precision and the finest seasonal produce."</p>
+        </div>
+        <div class="mi reveal"><div><span class="mi-name">Bœuf Rossini</span><span class="mi-desc">Beef tenderloin, foie gras, black truffle, Périgueux sauce</span></div><span class="mi-price">€ 88</span></div>
+        <div class="mi reveal rd1"><div><span class="mi-name">Sole Meunière</span><span class="mi-desc">Dover sole, brown butter, lemon, capers, parsley</span></div><span class="mi-price">€ 62</span></div>
+        <div class="mi reveal rd1"><div><span class="mi-name">Canard à l'Orange</span><span class="mi-desc">Duck breast, bitter orange jus, celeriac gratin, watercress</span></div><span class="mi-price">€ 56</span></div>
+        <div class="mi reveal rd2"><div><span class="mi-name">Homard Thermidor</span><span class="mi-desc">Atlantic lobster, cognac cream, emmental gratin, tarragon</span></div><span class="mi-price">€ 94</span></div>
+        <div class="mi reveal rd2"><div><span class="mi-name">Agneau de Lozère</span><span class="mi-desc">Herb-crusted rack, ratatouille, rosemary jus, polenta</span></div><span class="mi-price">€ 72</span></div>
+        <div class="mi reveal rd3"><div><span class="mi-name">Risotto Truffe & Parmesan</span><span class="mi-desc">Carnaroli, black truffle, 24-month parmesan, chive oil</span></div><span class="mi-price">€ 48</span></div>
+        <div class="mi reveal rd3"><div><span class="mi-name">Volaille de Bresse</span><span class="mi-desc">Free-range chicken, morel cream, pommes dauphine, asparagus</span></div><span class="mi-price">€ 66</span></div>
+        <div class="mi reveal"><div><span class="mi-name">Saint-Pierre Rôti</span><span class="mi-desc">John Dory, beurre blanc, baby leeks, potato galette</span></div><span class="mi-price">€ 58</span></div>
+        <div class="wine-note"><div class="wine-icon">♦</div><p><strong>Sommelier's Suggestion</strong>Our Bœuf Rossini is sublime with a Pomerol or Gevrey-Chambertin. The lobster sings with a grand cru Montrachet.</p></div>
+      </div>
+    </div>
+
+    <!-- DESSERTS -->
+    <div class="panel" id="panel-desserts">
+      <div class="panel-grid">
+        <div class="cat-intro">
+          <img src="https://images.unsplash.com/photo-1488477181228-c84bfab0d0df?auto=format&fit=crop&w=400&q=85" alt="Desserts"/>
+          <p>"Our pâtissier weaves memory into every dessert — familiar French classics reimagined with a whisper of the unexpected."</p>
+        </div>
+        <div class="mi reveal"><div><span class="mi-name">Soufflé au Chocolat</span><span class="mi-desc">Valrhona 72%, vanilla crème anglaise (allow 20 min)</span></div><span class="mi-price">€ 22</span></div>
+        <div class="mi reveal rd1"><div><span class="mi-name">Tarte Tatin</span><span class="mi-desc">Caramelised Granny Smith, crème fraîche, calvados</span></div><span class="mi-price">€ 18</span></div>
+        <div class="mi reveal rd1"><div><span class="mi-name">Crème Brûlée</span><span class="mi-desc">Madagascar vanilla, caramelised sugar, tuile</span></div><span class="mi-price">€ 16</span></div>
+        <div class="mi reveal rd2"><div><span class="mi-name">Mille-Feuille</span><span class="mi-desc">Puff pastry, diplomat cream, praline, gold leaf</span></div><span class="mi-price">€ 20</span></div>
+        <div class="mi reveal rd2"><div><span class="mi-name">Île Flottante</span><span class="mi-desc">Soft meringue, crème anglaise, caramel, praline</span></div><span class="mi-price">€ 14</span></div>
+        <div class="mi reveal rd3"><div><span class="mi-name">Fromages Affinés</span><span class="mi-desc">Selection of French artisan cheeses, walnut, quince</span></div><span class="mi-price">€ 28</span></div>
+        <div class="mi reveal rd3"><div><span class="mi-name">Parfait Glacé au Café</span><span class="mi-desc">Coffee parfait, caramel, hazelnut feuilletine</span></div><span class="mi-price">€ 18</span></div>
+        <div class="mi reveal"><div><span class="mi-name">Petits Fours</span><span class="mi-desc">Macarons, chocolates, pâtes de fruit, financiers</span></div><span class="mi-price">€ 14</span></div>
+        <div class="wine-note"><div class="wine-icon">♦</div><p><strong>Sommelier's Suggestion</strong>A glass of Sauternes or vintage Champagne de Prestige is the perfect companion to our desserts.</p></div>
+      </div>
+    </div>
+
+    <!-- WINES -->
+    <div class="panel" id="panel-wines">
+      <div class="panel-grid">
+        <div class="cat-intro">
+          <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=400&q=85" alt="Wine cellar"/>
+          <p>"Our cellar holds over 400 references, curated with the same passion we bring to every dish. Let our sommelier guide your journey."</p>
+        </div>
+        <div class="mi reveal"><div><span class="mi-name">Champagne Krug Grande Cuvée</span><span class="mi-desc">Reims — Multi-vintage, brioche, citrus, white flowers</span></div><span class="mi-price">€ 38 / glass</span></div>
+        <div class="mi reveal rd1"><div><span class="mi-name">Pouilly-Fumé, Dagueneau</span><span class="mi-desc">Loire Valley 2021 — Flint, citrus, mineral, gooseberry</span></div><span class="mi-price">€ 22 / glass</span></div>
+        <div class="mi reveal rd1"><div><span class="mi-name">Chablis Grand Cru, Raveneau</span><span class="mi-desc">Burgundy 2020 — Chalk, oyster shell, green apple</span></div><span class="mi-price">€ 26 / glass</span></div>
+        <div class="mi reveal rd2"><div><span class="mi-name">Gevrey-Chambertin, Rousseau</span><span class="mi-desc">Burgundy 2019 — Raspberry, earth, spice, violet</span></div><span class="mi-price">€ 34 / glass</span></div>
+        <div class="mi reveal rd2"><div><span class="mi-name">Pomerol, Pétrus</span><span class="mi-desc">Bordeaux 2018 — Plum, truffle, cedar, velvet tannins</span></div><span class="mi-price">€ 95 / glass</span></div>
+        <div class="mi reveal rd3"><div><span class="mi-name">Sauternes, Château d'Yquem</span><span class="mi-desc">Bordeaux 2016 — Honey, apricot, botrytis, orange zest</span></div><span class="mi-price">€ 48 / glass</span></div>
+        <div class="wine-note"><div class="wine-icon">♦</div><p><strong>Wine Pairing Menu</strong>Allow our sommelier to curate a bespoke wine journey. The pairing menu (5 glasses) is available for € 95 per person.</p></div>
+      </div>
+    </div>
+
+    <!-- TASTING -->
+    <div class="tasting reveal">
+      <div>
+        <span class="section-label">Chef's Selection</span>
+        <h3>Menu Dégustation — 7 Courses</h3>
+        <p>Experience the full expression of our kitchen with our chef's seasonal tasting menu. Vegetarian variations available on request.</p>
+        <span class="tasting-price">€ 195 <span style="font-size:1rem;color:var(--text-light)">per person</span></span>
+      </div>
+      <a href="reservations.html" class="btn-primary">Reserve for Tasting</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Cuisine</div>
+  <div class="footer-center"><p class="footer-copy">© 2025 Cuisine Paris. All rights reserved.</p></div>
+  <div class="footer-links"><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">TripAdvisor</a></div>
+</footer>
+<script>
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function tick(){if(cursor){cursor.style.left=mx+'px';cursor.style.top=my+'px';}rx+=(mx-rx)*0.13;ry+=(my-ry)*0.13;if(ring){ring.style.left=rx+'px';ring.style.top=ry+'px';}requestAnimationFrame(tick);})();
+document.querySelectorAll('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'));});
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+function showPanel(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
